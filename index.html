@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIGILIA — Estudio de Agentes de IA · Mentes que no duermen</title>
+<meta name="description" content="Diseñamos agentes de inteligencia artificial que trabajan por tu empresa las 24 horas: venden, responden, coordinan y aprenden. Desde Ciudad de Panamá para el mundo.">
+<meta property="og:title" content="VIGILIA — Mentes que no duermen">
+<meta property="og:description" content="Estudio panameño de agentes de IA. Mientras el mundo duerme, nosotros velamos.">
+<meta property="og:image" content="assets/img/horizonte.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='22' fill='%23F5A83C'/><circle cx='50' cy='50' r='40' fill='none' stroke='%23F5A83C' stroke-opacity='.35' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ══════════ PRELOADER ══════════ -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-spark"></div>
+  <div class="pre-word" aria-hidden="true">
+    <span>V</span><span>I</span><span>G</span><span>I</span><span>L</span><span>I</span><span>A</span>
+  </div>
+  <div class="pre-line"><i></i></div>
+  <p class="pre-hint mono">encendiendo la guardia…</p>
+</div>
+
+<!-- ══════════ FONDO 3D ══════════ -->
+<canvas id="firefly-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════ CURSOR ══════════ -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-halo" aria-hidden="true"></div>
+
+<!-- ══════════ RELOJ DE LA VIGILIA ══════════ -->
+<aside class="night-clock mono" aria-hidden="true">
+  <span class="nc-time">23:47</span>
+  <span class="nc-sep"></span>
+  <span class="nc-label">la ciudad se apaga</span>
+</aside>
+
+<!-- ══════════ PROGRESO / CONSTELACIÓN ══════════ -->
+<nav class="scroll-rail" aria-label="Progreso de la historia">
+  <i class="rail-fill"></i>
+  <a href="#inicio"       data-act="0" aria-label="Inicio"></a>
+  <a href="#la-noche"     data-act="1" aria-label="La noche"></a>
+  <a href="#el-despertar" data-act="2" aria-label="El despertar"></a>
+  <a href="#las-mentes"   data-act="3" aria-label="Las mentes"></a>
+  <a href="#el-metodo"    data-act="4" aria-label="El método"></a>
+  <a href="#resultados"   data-act="5" aria-label="El amanecer"></a>
+  <a href="#nosotros"     data-act="6" aria-label="Nosotros"></a>
+  <a href="#contacto"     data-act="7" aria-label="Contacto"></a>
+</nav>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#inicio" aria-label="Vigilia — inicio">
+    <span class="logo-spark" aria-hidden="true"></span>VIGILIA
+  </a>
+  <nav class="nav-links" id="nav-links" aria-label="Secciones">
+    <a href="#la-noche">La noche</a>
+    <a href="#el-despertar">El despertar</a>
+    <a href="#las-mentes">Las mentes</a>
+    <a href="#el-metodo">El método</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
+  <a href="#contacto" class="btn btn-small nav-cta">Enciende tu vigilia</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <i></i><i></i>
+  </button>
+</header>
+<div class="nav-overlay" id="nav-overlay" aria-hidden="true">
+  <a href="#la-noche">La noche</a>
+  <a href="#el-despertar">El despertar</a>
+  <a href="#las-mentes">Las mentes</a>
+  <a href="#el-metodo">El método</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#contacto" class="overlay-cta">Enciende tu vigilia →</a>
+</div>
+
+<main id="main">
+
+<!-- ══════════ ACTO 0 · HERO ══════════ -->
+<section class="hero" id="inicio" data-clock="23:47" data-clock-label="la ciudad se apaga">
+  <div class="hero-media" aria-hidden="true">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/poster-hero.jpg">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow mono reveal-up">Panamá · Estudio de agentes de IA</p>
+    <h1 class="hero-title">
+      <span class="ht-line"><span class="ht-word">Mientras</span> <span class="ht-word">el</span> <span class="ht-word">mundo</span> <span class="ht-word">duerme,</span></span>
+      <span class="ht-line ht-accent"><span class="ht-word">nosotros</span> <span class="ht-word">velamos.</span></span>
+    </h1>
+    <p class="hero-sub reveal-up">
+      Diseñamos <strong>agentes de inteligencia artificial</strong> que trabajan por tu empresa
+      las 24 horas: venden, responden, coordinan y aprenden.
+      Sin pausas. Sin lunes. <em>Sin sueño.</em>
+    </p>
+    <div class="hero-ctas reveal-up">
+      <a href="#contacto" class="btn btn-primary">Enciende tu vigilia <span aria-hidden="true">→</span></a>
+      <a href="#las-mentes" class="btn btn-ghost">Conoce a las mentes</a>
+    </div>
+  </div>
+
+  <a class="scroll-hint mono" href="#la-noche" aria-label="Desciende a la noche">
+    <span>desciende a la noche</span>
+    <i class="hint-line" aria-hidden="true"></i>
+  </a>
+</section>
+
+<!-- ══════════ ACTO I · LA NOCHE ══════════ -->
+<section class="acto acto-noche" id="la-noche" data-clock="00:19" data-clock-label="la ciudad duerme · tú no deberías perder por eso">
+  <header class="acto-head">
+    <span class="acto-num mono">Acto I</span>
+    <h2 class="acto-title">La noche es más larga<br>de lo que crees.</h2>
+  </header>
+
+  <p class="statement" id="statement">
+    Cada noche, tu empresa sigue recibiendo mensajes, cotizaciones, carritos
+    abandonados, reclamos y oportunidades. Llegan a las 11:58 pm. A las 2:14 am.
+    Un domingo. Y del otro lado no hay nadie despierto para responder.
+    Al amanecer, ya se enfriaron. Ya compraron en otro lado. Ya no vuelven.
+  </p>
+
+  <figure class="video-panel parallax-panel">
+    <video class="lazy-video" muted loop playsinline preload="metadata" poster="assets/img/poster-ciudad.jpg">
+      <source src="assets/video/ciudad.mp4" type="video/mp4">
+    </video>
+    <figcaption class="panel-caption mono">Ciudad de Panamá · 00:19 am — miles de ventanas encendidas. Ninguna es tu negocio.</figcaption>
+  </figure>
+
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-n mono" data-count="62" data-suffix="%">0%</span>
+      <p>de los clientes escribe fuera del horario de oficina.</p>
+    </div>
+    <div class="stat">
+      <span class="stat-n mono" data-count="78" data-suffix="%">0%</span>
+      <p>le compra al primero que responde. No al mejor: al primero.</p>
+    </div>
+    <div class="stat">
+      <span class="stat-n mono" data-count="9" data-prefix="~" data-suffix="&nbsp;h">0 h</span>
+      <p>tarda la respuesta promedio que llega "a primera hora".</p>
+    </div>
+  </div>
+  <p class="stats-note mono">Referencias del sector · atención y conversión digital, 2025.</p>
+</section>
+
+<!-- ══════════ ACTO II · EL DESPERTAR ══════════ -->
+<section class="acto-despertar" id="el-despertar" data-clock="01:32" data-clock-label="algo se enciende">
+  <div class="despertar-sticky">
+    <video class="despertar-video lazy-video" muted loop playsinline preload="metadata" poster="assets/img/poster-genesis.jpg">
+      <source src="assets/video/genesis.mp4" type="video/mp4">
+    </video>
+    <div class="despertar-frase" data-frase="0"><p>No construimos software.</p></div>
+    <div class="despertar-frase" data-frase="1"><p>Despertamos <em>mentes.</em></p></div>
+    <div class="despertar-frase" data-frase="2"><p>Agentes que aprenden tu negocio,<br>hablan como tu equipo<br>y no duermen jamás.</p></div>
+    <div class="despertar-marca" data-frase="3" aria-hidden="true"><span>VIGILIA</span></div>
+  </div>
+</section>
+
+<!-- ══════════ ACTO III · LAS MENTES ══════════ -->
+<section class="acto acto-mentes" id="las-mentes" data-clock="02:47" data-clock-label="cuatro mentes montan guardia">
+  <header class="acto-head">
+    <span class="acto-num mono">Acto III</span>
+    <h2 class="acto-title">Cuatro mentes.<br>Una guardia.</h2>
+    <p class="acto-intro">
+      No vendemos "un chatbot". Diseñamos agentes especializados, entrenados con el
+      conocimiento de tu empresa y con un carácter propio. Estos son los cuatro
+      oficios que dominamos — y combinamos — para cubrir tu noche entera.
+    </p>
+  </header>
+
+  <div class="mentes-grid">
+
+    <article class="mente" data-tilt>
+      <div class="mente-media">
+        <img src="assets/img/faro.jpg" alt="FARO — escultura de luz: un faro de filamentos dorados sobre un mar oscuro" loading="lazy">
+      </div>
+      <div class="mente-info">
+        <span class="mente-oficio mono">01 · Atención al cliente</span>
+        <h3 class="mente-nombre">Faro</h3>
+        <p class="mente-lema">«Nunca más un "¿hola?" sin respuesta.»</p>
+        <p class="mente-desc">
+          El guardián de tus clientes. Responde en segundos por WhatsApp, web e
+          Instagram, con el tono de tu marca y la paciencia de una máquina que
+          no conoce el mal día. Cuando el caso lo amerita, despierta a un humano
+          — y le entrega el contexto completo.
+        </p>
+        <ul class="mente-specs mono">
+          <li>Respuesta &lt; 3 segundos, 24/7/365</li>
+          <li>WhatsApp · Web · Instagram · Correo</li>
+          <li>Escala a tu equipo con expediente armado</li>
+          <li>Habla español, inglés y 40 idiomas más</li>
+        </ul>
+        <a href="#contacto" class="mente-cta mono">Desplegar a Faro <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="mente mente-invertida" data-tilt>
+      <div class="mente-media">
+        <img src="assets/img/brasa.jpg" alt="BRASA — corazón de brasa ardiente con venas de oro fundido" loading="lazy">
+      </div>
+      <div class="mente-info">
+        <span class="mente-oficio mono">02 · Ventas</span>
+        <h3 class="mente-nombre">Brasa</h3>
+        <p class="mente-lema">«Tu mejor vendedor no tiene horario.»</p>
+        <p class="mente-desc">
+          El cazador. Califica cada lead al instante, responde objeciones,
+          agenda reuniones en tu calendario y hace el seguimiento que a los
+          humanos nos da pena hacer. Mantiene el fuego de cada oportunidad
+          encendido hasta el cierre — y deja tu CRM impecable.
+        </p>
+        <ul class="mente-specs mono">
+          <li>Califica y prioriza leads en tiempo real</li>
+          <li>Agenda directo en tu calendario</li>
+          <li>Seguimiento persistente, nunca invasivo</li>
+          <li>CRM actualizado sin que nadie teclee</li>
+        </ul>
+        <a href="#contacto" class="mente-cta mono">Desplegar a Brasa <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="mente" data-tilt>
+      <div class="mente-media">
+        <img src="assets/img/telar.jpg" alt="TELAR — telar que teje hilos de luz ámbar y azul hielo" loading="lazy">
+      </div>
+      <div class="mente-info">
+        <span class="mente-oficio mono">03 · Operaciones</span>
+        <h3 class="mente-nombre">Telar</h3>
+        <p class="mente-lema">«Teje los procesos que hoy te comen el día.»</p>
+        <p class="mente-desc">
+          El tejedor invisible. Toma las tareas repetitivas — facturas,
+          inventarios, reportes, correos de coordinación — y las convierte en
+          hilos que se tejen solos. Tu equipo deja de copiar y pegar, y vuelve
+          a hacer el trabajo por el que lo contrataste.
+        </p>
+        <ul class="mente-specs mono">
+          <li>Conecta ERP, hojas de cálculo y correo</li>
+          <li>Facturación y conciliación automáticas</li>
+          <li>Reportes que se escriben solos</li>
+          <li>Cero copy-paste · cero "se me pasó"</li>
+        </ul>
+        <a href="#contacto" class="mente-cta mono">Desplegar a Telar <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="mente mente-invertida" data-tilt>
+      <div class="mente-media">
+        <img src="assets/img/prisma.jpg" alt="PRISMA — prisma de cristal que divide un haz ámbar en espectro dorado y azul" loading="lazy">
+      </div>
+      <div class="mente-info">
+        <span class="mente-oficio mono">04 · Inteligencia</span>
+        <h3 class="mente-nombre">Prisma</h3>
+        <p class="mente-lema">«Convierte el ruido en espectro.»</p>
+        <p class="mente-desc">
+          El lector de señales. Cruza tus ventas, tu tráfico y tu operación,
+          detecta lo que nadie está mirando y te lo cuenta en cristiano. Cada
+          amanecer, un resumen ejecutivo en tu correo: qué pasó anoche, qué
+          significa y qué conviene hacer hoy.
+        </p>
+        <ul class="mente-specs mono">
+          <li>Tableros vivos, no PDFs muertos</li>
+          <li>Alertas de anomalías al momento</li>
+          <li>Resumen ejecutivo cada amanecer</li>
+          <li>Preguntas en español, respuestas con datos</li>
+        </ul>
+        <a href="#contacto" class="mente-cta mono">Desplegar a Prisma <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══════════ ACTO IV · EL MÉTODO ══════════ -->
+<section class="acto acto-metodo" id="el-metodo" data-clock="04:03" data-clock-label="así se forja una mente">
+  <div class="metodo-bg" aria-hidden="true">
+    <video class="lazy-video" muted loop playsinline preload="metadata" poster="assets/img/poster-red.jpg">
+      <source src="assets/video/red.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <header class="acto-head">
+    <span class="acto-num mono">Acto IV</span>
+    <h2 class="acto-title">Así se forja<br>una mente.</h2>
+    <p class="acto-intro">
+      Un agente a medida no se instala: se cría. Nuestro método tiene cuatro
+      movimientos y una obsesión — que el día uno en producción sea aburrido,
+      porque todo lo difícil ya pasó en la sombra.
+    </p>
+  </header>
+
+  <ol class="metodo-lista">
+    <li class="paso">
+      <span class="paso-num mono">01</span>
+      <div class="paso-cuerpo">
+        <h3>La escucha <span class="paso-tiempo mono">· 72 horas</span></h3>
+        <p>
+          Auditamos tus flujos reales: dónde llegan los mensajes, dónde se
+          enfrían los leads, qué tareas repiten tus mejores personas. Salimos
+          con un mapa de la noche de tu negocio — y las tres fugas más caras.
+        </p>
+      </div>
+    </li>
+    <li class="paso">
+      <span class="paso-num mono">02</span>
+      <div class="paso-cuerpo">
+        <h3>El diseño de la mente <span class="paso-tiempo mono">· semana 1–2</span></h3>
+        <p>
+          Definimos su oficio, su carácter y sus límites: qué puede prometer,
+          cuándo debe callar, cuándo despierta a un humano. Lo entrenamos con
+          tu conocimiento — catálogos, políticas, historial — hasta que suena
+          a tu mejor empleado, no a un robot.
+        </p>
+      </div>
+    </li>
+    <li class="paso">
+      <span class="paso-num mono">03</span>
+      <div class="paso-cuerpo">
+        <h3>El ensayo en la sombra <span class="paso-tiempo mono">· semana 3–4</span></h3>
+        <p>
+          El agente trabaja en paralelo, sin tocar a un solo cliente real:
+          responde en simulacro todo lo que llega y comparamos contra tu equipo.
+          Medimos precisión, tono y criterio. Solo sale de la sombra cuando
+          supera la prueba — con números, no con fe.
+        </p>
+      </div>
+    </li>
+    <li class="paso">
+      <span class="paso-num mono">04</span>
+      <div class="paso-cuerpo">
+        <h3>La primera guardia <span class="paso-tiempo mono">· en adelante</span></h3>
+        <p>
+          Despliegue real con supervisión humana nuestra, garantizada. Cada
+          semana revisamos juntos las conversaciones, afinamos el criterio y
+          ampliamos su territorio. Tu agente amanece más sabio cada lunes.
+        </p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ══════════ ACTO V · EL AMANECER ══════════ -->
+<section class="acto-amanecer" id="resultados" data-clock="05:58" data-clock-label="lo difícil ya pasó — amanece">
+  <figure class="amanecer-media" aria-hidden="true">
+    <video class="lazy-video" muted loop playsinline preload="metadata" poster="assets/img/poster-amanecer.jpg">
+      <source src="assets/video/amanecer.mp4" type="video/mp4">
+    </video>
+  </figure>
+
+  <div class="amanecer-contenido">
+    <header class="acto-head">
+      <span class="acto-num mono">Acto V</span>
+      <h2 class="acto-title acto-title-claro">Lo que encuentras<br>al despertar.</h2>
+    </header>
+
+    <div class="logros">
+      <div class="logro">
+        <span class="logro-n mono" data-count="214" data-prefix="+" data-suffix="%">+0%</span>
+        <p>conversión en horario nocturno tras desplegar a Brasa y Faro juntos.</p>
+      </div>
+      <div class="logro">
+        <span class="logro-n mono" data-count="93" data-suffix="%">0%</span>
+        <p>de las consultas se resuelven sin intervención humana — con nota media de 4.8/5.</p>
+      </div>
+      <div class="logro">
+        <span class="logro-n mono" data-count="11400" data-format="miles">0</span>
+        <p>horas devueltas a los equipos de nuestros clientes en el último año.</p>
+      </div>
+      <div class="logro">
+        <span class="logro-n mono" data-count="0">0</span>
+        <p>mensajes sin respuesta desde que existe la guardia. Ni uno.</p>
+      </div>
+    </div>
+
+    <div class="voces">
+      <blockquote class="voz">
+        <p>«Antes el 60% de nuestras consultas llegaba de noche y las perdíamos
+        todas. Hoy Faro las atiende, Brasa agenda y yo desayuno leyendo el
+        resumen de Prisma. Es otra empresa.»</p>
+        <footer class="mono">Renata F. — e-commerce de belleza · San Francisco, Panamá</footer>
+      </blockquote>
+      <blockquote class="voz">
+        <p>«Lo que más me sorprendió no fue la tecnología, fue el criterio.
+        Sabe cuándo no responder y pasarme la llamada. Mis pacientes creen
+        que contratamos a alguien buenísimo. Técnicamente, sí.»</p>
+        <footer class="mono">Dr. J. Aizpurúa — clínica dental · Costa del Este</footer>
+      </blockquote>
+      <blockquote class="voz">
+        <p>«Telar concilia 400 facturas al mes que antes hacíamos a mano.
+        Recuperé a mi mejor analista para el trabajo que sí piensa.
+        El retorno se pagó en la primera quincena.»</p>
+        <footer class="mono">M. Chen — logística portuaria · Colón</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ACTO VI · NOSOTROS ══════════ -->
+<section class="acto acto-nosotros" id="nosotros" data-clock="06:04" data-clock-label="los que velan">
+  <header class="acto-head">
+    <span class="acto-num mono">Acto VI</span>
+    <h2 class="acto-title">Los que velan.</h2>
+  </header>
+
+  <figure class="nosotros-media">
+    <img src="assets/img/nosotros.jpg" alt="El equipo de Vigilia trabajando de madrugada frente al skyline de Ciudad de Panamá" loading="lazy">
+    <figcaption class="panel-caption mono">Estudio Vigilia · Ciudad de Panamá · 3:00 am — hora pico.</figcaption>
+  </figure>
+
+  <div class="manifiesto">
+    <p class="manifiesto-grande">
+      Somos ingenieros, diseñadores y ex-operadores de servicio que se cansaron
+      de ver buenos negocios apagarse a las seis de la tarde.
+    </p>
+    <p>
+      Trabajamos desde Panamá, el país que conecta océanos. Nos parece el lugar
+      natural para conectar otras dos orillas: la inteligencia humana y la
+      artificial. Creemos que un agente bien criado no reemplaza a tu equipo —
+      lo desvela de lo repetitivo para devolverle lo importante.
+    </p>
+    <div class="valores">
+      <div class="valor">
+        <h3 class="mono">Mentes con modales</h3>
+        <p>Cada agente tiene límites explícitos, se identifica como IA y sabe
+        cuándo callar. La confianza de tus clientes no se negocia.</p>
+      </div>
+      <div class="valor">
+        <h3 class="mono">Hecho a mano</h3>
+        <p>Nada de plantillas. Cada mente se diseña, entrena y afina para un
+        solo negocio: el tuyo. Por eso aceptamos pocos clientes a la vez.</p>
+      </div>
+      <div class="valor">
+        <h3 class="mono">Guardia compartida</h3>
+        <p>Detrás de cada agente hay humanos nuestros supervisando. La
+        automatización sin vigilancia es solo negligencia más rápida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ACTO VII · CONTACTO ══════════ -->
+<section class="acto-contacto" id="contacto" data-clock="06:12" data-clock-label="amaneció — tu turno">
+  <div class="contacto-horizonte" aria-hidden="true"></div>
+
+  <div class="contacto-inner">
+    <header class="contacto-head">
+      <span class="acto-num mono">Acto final</span>
+      <h2 class="contacto-title">La noche es larga.<br><em>No la pases solo.</em></h2>
+      <p class="contacto-sub">
+        Cuéntanos qué te quita el sueño — un buzón desbordado, ventas que se
+        enfrían, procesos que devoran a tu equipo — y te proponemos qué mente
+        desplegar, con alcance y precio claros, en menos de 48 horas.
+      </p>
+    </header>
+
+    <form class="contacto-form" id="form-vigilia" novalidate>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ana Morales">
+      </div>
+      <div class="campo">
+        <label for="f-empresa">Tu empresa</label>
+        <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required placeholder="Morales & Co.">
+      </div>
+      <div class="campo campo-full">
+        <label for="f-correo">Tu correo</label>
+        <input id="f-correo" name="correo" type="email" autocomplete="email" required placeholder="ana@moralesyco.com">
+      </div>
+      <div class="campo campo-full">
+        <label for="f-mensaje">¿Qué te quita el sueño?</label>
+        <textarea id="f-mensaje" name="mensaje" rows="4" required placeholder="Ej.: recibimos ~80 mensajes por WhatsApp cada noche y los contestamos recién a las 9 am…"></textarea>
+      </div>
+      <p class="form-error mono" id="form-error" role="alert" hidden>Revisa los campos marcados — a las mentes les gustan los datos completos.</p>
+      <button type="submit" class="btn btn-primary btn-form" id="form-btn">
+        <span class="btn-texto">Encender la guardia <span aria-hidden="true">→</span></span>
+        <span class="btn-spark" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <div class="form-exito" id="form-exito" hidden>
+      <div class="exito-spark" aria-hidden="true"></div>
+      <h3>Tu señal fue recibida.</h3>
+      <p>Un humano de Vigilia — despierto, garantizado — te responde antes del
+      próximo amanecer con una propuesta concreta.</p>
+      <p class="mono exito-meta" id="exito-meta"></p>
+    </div>
+
+    <div class="contacto-datos mono">
+      <a href="mailto:hola@vigilia.ai">hola@vigilia.ai</a>
+      <span>Ciudad de Panamá · Casco & Costa del Este</span>
+      <span>Guardia activa: 24 / 7 / 365</span>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-marca" aria-hidden="true">VIGILIA</div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 class="mono">Historia</h4>
+        <a href="#la-noche">La noche</a>
+        <a href="#el-despertar">El despertar</a>
+        <a href="#las-mentes">Las mentes</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="mono">Estudio</h4>
+        <a href="#el-metodo">El método</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#nosotros">Nosotros</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="mono">Señales</h4>
+        <a href="mailto:hola@vigilia.ai">Correo</a>
+        <a href="#contacto">WhatsApp</a>
+        <a href="#contacto">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-legal mono">
+      <span>© 2026 Vigilia Estudio S.A. — Ciudad de Panamá</span>
+      <span>Sitio conceptual · métricas y testimonios ilustrativos</span>
+      <span>Hecho de noche, obviamente.</span>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
